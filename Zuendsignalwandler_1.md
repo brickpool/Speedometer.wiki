@@ -1,6 +1,6 @@
 # Zündsignalwandler Teil 1
 
-Als Ausgangsbasis für den Zündsignalwandler dient der Schaltplan von der __Geberplatine 16626__ eines LED Drehzahlmessers der __VEB Meßgerätewerk Beierfeld__.
+Als Ausgangsbasis für den Zündsignalwandler dient der Schaltplan von der **Geberplatine 16626** eines LED Drehzahlmessers der **VEB Meßgerätewerk Beierfeld**.
 
 Die Geberplatine hat folgende Funktionsteile:
 
@@ -28,21 +28,21 @@ Das Signal für die Drehzahl soll an Klemme 1 von der Zündspulen abgegriffen we
 
 Als Alternative wird das Wickeln eines Drahtes um das Zündkabel vorgeschlagen, was leider kein gute Idee ist, denn spätestens wenn es regnet, kriechen ein paar kV über die Zündkabel, die überschlagen können. Die zweite Alternative, die Basisleitung des Zündtransistors (in unserem Fall von der Piranha-Schaltung) anzuzapfen, ist in der Praxis ebenfalls unüblich.
 
-Leider ist das Signal an Klemme 1 nicht passend für eine digitale Verarbeitung. Das Signal kann mehrere Hundert Volt erreichen und hat starke (auch negative) Überschwinger („Klingeln“). Bei neuen Zündkerzen gibt es 150-200V Spitzen, bei schlechten auch mal 500V. Zudem sollte man sich zurückhalten relevante Ströme abzuleiten, da dies den Zündzeitpunkt verschieben kann. Das folgende Bild zeigt den typischen Signalverlauf an Sekundar- (obere Abb.) und Primärspule (untere Abb.):
+Leider ist das Signal an Klemme 1 nicht passend für eine digitale Verarbeitung. Das Signal kann mehrere Hundert Volt erreichen und hat starke (auch negative) Überschwinger (_Klingeln_). Bei neuen Zündkerzen gibt es 150-200V Spitzen, bei schlechten auch mal 500V. Zudem sollte man sich zurückhalten relevante Ströme abzuleiten, da dies den Zündzeitpunkt verschieben kann. Das folgende Bild zeigt den typischen Signalverlauf an Sekundar- (obere Abb.) und Primärspule (untere Abb.):
 
 [[images/zuendung_oszi.gif]]
->Abb. 3 - Zündsignalverlauf
+>Abb. 3 - Zündsignalverlauf <sup name="aEUF2017">[EUF2017](#fEUF2017)</sup>
 
-Bezeichnungen und Deutung:
+Bezeichnungen und Deutung <sup name="aEUF2017">[EUF2017](#fEUF2017)</sup>:
 
-1. Öffnungsabschnitt: In diesem Abschnitt ist der Primärstrom abgeschaltet. Der Öffnungsabschnitt beginnt mit dem Zündzeitpunkt.
-2. Schließabschnitt: In diesem Abschnitt ist der Primärstrom eingeschaltet. Der Primärstrom steigt an, bis die Primärstrombegrenzung ein weiteres Ansteigen verhindert. Im Diagramm kann der Schließwinkel in Prozent abgelesen werden. (Im Beispiel beträgt er knapp 30%)
-3. Brennabschnitt: In diesem Abschnitt ist an der Zündkerze ein Funke vorhanden. Typische Werte der Brennspannungsdauer: 1,5 bis 2ms.
+- (1) Öffnungsabschnitt: In diesem Abschnitt ist der Primärstrom abgeschaltet. Der Öffnungsabschnitt beginnt mit dem Zündzeitpunkt.
+- (2) Schließabschnitt: In diesem Abschnitt ist der Primärstrom eingeschaltet. Der Primärstrom steigt an, bis die Primärstrombegrenzung ein weiteres Ansteigen verhindert. Im Diagramm kann der Schließwinkel in Prozent abgelesen werden. (Im Beispiel beträgt er knapp 30%)
+- (3) Brennabschnitt: In diesem Abschnitt ist an der Zündkerze ein Funke vorhanden. Typische Werte der Brennspannungsdauer: 1,5 bis 2ms.
 
-a) Zündspannungsnadel. Zum Zeitpunkt a wird der Primärstrom durch die Zündungsendstufe abgeschaltet. Der Zündfunke springt an der Zündkerze über (Zündzeitpunkt).
-b) Brennspannungslinie. Ist der Funke gezündet, ist nur noch die Brennspannung notwendig, um den Funken aufrecht zu erhalten.
-c) Einschalten des Primärstroms. Zum Zeitpunkt c schaltet die Zündungsendstufe den Primärstrom ein.
-d) Begrenzung des Primärstroms durch die Primärstrombegrenzung
+- (a) Zündspannungsnadel. Zum Zeitpunkt (a) wird der Primärstrom durch die Zündungsendstufe abgeschaltet. Der Zündfunke springt an der Zündkerze über (Zündzeitpunkt).
+- (b) Brennspannungslinie. Ist der Funke gezündet, ist nur noch die Brennspannung notwendig, um den Funken aufrecht zu erhalten.
+- (c) Einschalten des Primärstroms. Zum Zeitpunkt (c) schaltet die Zündungsendstufe den Primärstrom ein.
+- (d) Begrenzung des Primärstroms durch die Primärstrombegrenzung
 
 ## Herabsetzen der Zündimpulse
 Ziel ist es nur die positive Spitze (vom Brennabschnitt) der Primärspule als Trigger zu nutzen. Die negativen Spitzen werden durch eine Diode abgeblockt. Die Höhe der Spannung und das begrenzen des Stroms kann durch ein passendes Widerstandsnetzwerk erreicht werden.
@@ -87,7 +87,7 @@ C28 soll laut Recherchen (im Wartburg-Forum) die Spannung für die Anzeige des D
 [[images/Impuls-Spannungswandlung_1.png]]
 >Abb. 6 - Impuls-/Spannungswandlung
 
-Ein kurzer Blick auf die __Nehmer-Platine 52472__ bestätigt dies, da dort ein A277D eingesetzt wird. Normalerweise werden Lauflichter digital realisiert, aber mit dem Einsatz des Schaltkreises A277 wird hier ein eigener Weg beschritten. Der A277 ist ein LED-Ansteuerschaltkreis aus DDR-Produktion und eine Weiterentwicklung vom Siemens-Schaltkreis UAA170 und UAA180. Mit diesem Schaltkreis ist es möglich 12 LEDs über eine veränderbare Spannung anzusteuern. Der A277 kennt zwei Betriebszustände und kann die LEDs im Punkt- oder im Bandbetrieb ansteuern. Im Punktbetrieb war der A277 kompatibel zum UAA170.
+Ein kurzer Blick auf die **Nehmer-Platine 52472** bestätigt dies, da dort ein A277D eingesetzt wird. Normalerweise werden Lauflichter digital realisiert, aber mit dem Einsatz des Schaltkreises A277 wird hier ein eigener Weg beschritten. Der A277 ist ein LED-Ansteuerschaltkreis aus DDR-Produktion und eine Weiterentwicklung vom Siemens-Schaltkreis UAA170 und UAA180. Mit diesem Schaltkreis ist es möglich 12 LEDs über eine veränderbare Spannung anzusteuern. Der A277 kennt zwei Betriebszustände und kann die LEDs im Punkt- oder im Bandbetrieb ansteuern. Im Punktbetrieb war der A277 kompatibel zum UAA170.
 
 Unter der Annahme dass t1 ein Wert von 2,4ms erhalten soll und die Umwandlung der Impulse in eine Spannung über R12/C28 optimal erfolgt, ergibt sich für eine 1:1 Umsetzung (50 Impulse pro Sekunde entsprechen 3000 Umdrehungen pro Minute bei einem 2-Takt-Motor) folgende Darstellung:
 
@@ -106,7 +106,7 @@ Für einen Abgleich auf dem Labortisch ist die Geberplatine mit einer Gleichspan
 - Mikrocontroller.net; [Eingangsschaltung für Logikschaltung](https://www.mikrocontroller.net/topic/403751)
 - Zentrales Wartburg Forum; [elektronischer Drehzahlabgriff an Klemme 1](http://w311.info/viewtopic.php?t=16848)
 - Zentrales Wartburg Forum; [Elekronischer Drehzahlmesser](http://w311.info/viewtopic.php?p=10431#p10431)
-- Europa-Universität Flensburg; [Zündoszilloskop](https://web.archive.org/web/20171109080647/http://www.biat.uni-flensburg.de/msc/arbeitenallgemein/zsarbeiten_oszi.htm)
+- <b name="fEUF2017"></b>[^](#aEUF2017)Europa-Universität Flensburg; [Zündoszilloskop](https://web.archive.org/web/20171109080647/http://www.biat.uni-flensburg.de/msc/arbeitenallgemein/zsarbeiten_oszi.htm)
 
 ### Nächste Seite
 Weiter geht's mit [Zündsignalwandler Teil 2](Zuendsignalwandler_2).
