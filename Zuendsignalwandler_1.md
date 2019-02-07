@@ -35,18 +35,14 @@ Leider ist das Signal an Klemme 1 nicht passend für eine digitale Verarbeitung.
 
 Bezeichnungen und Deutung:
 
-```
 1. Öffnungsabschnitt: In diesem Abschnitt ist der Primärstrom abgeschaltet. Der Öffnungsabschnitt beginnt mit dem Zündzeitpunkt.
 2. Schließabschnitt: In diesem Abschnitt ist der Primärstrom eingeschaltet. Der Primärstrom steigt an, bis die Primärstrombegrenzung ein weiteres Ansteigen verhindert. Im Diagramm kann der Schließwinkel in Prozent abgelesen werden. (Im Beispiel beträgt er knapp 30%)
 3. Brennabschnitt: In diesem Abschnitt ist an der Zündkerze ein Funke vorhanden. Typische Werte der Brennspannungsdauer: 1,5 bis 2ms.
-```
 
-```
 a) Zündspannungsnadel. Zum Zeitpunkt a wird der Primärstrom durch die Zündungsendstufe abgeschaltet. Der Zündfunke springt an der Zündkerze über (Zündzeitpunkt).
 b) Brennspannungslinie. Ist der Funke gezündet, ist nur noch die Brennspannung notwendig, um den Funken aufrecht zu erhalten.
 c) Einschalten des Primärstroms. Zum Zeitpunkt c schaltet die Zündungsendstufe den Primärstrom ein.
 d) Begrenzung des Primärstroms durch die Primärstrombegrenzung
-```
 
 ## Herabsetzen der Zündimpulse
 Ziel ist es nur die positive Spitze (vom Brennabschnitt) der Primärspule als Trigger zu nutzen. Die negativen Spitzen werden durch eine Diode abgeblockt. Die Höhe der Spannung und das begrenzen des Stroms kann durch ein passendes Widerstandsnetzwerk erreicht werden.

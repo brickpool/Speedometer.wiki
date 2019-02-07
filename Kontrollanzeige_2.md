@@ -40,7 +40,7 @@ Der Öldrucksensor schaltet gegen Masse bei Öldruckverlust. Die Anschaltung und
 >Abb. 2 - Astabile Kippstufe
 
 ## Gesamtschaltung Öldruckkontrollanzeige
-Die gesamte Schaltung erhält noch die bereits verwendete Verstärkerschaltstufe zur Anschaltung der Kontrollampe La1 (siehe [hier](kontrollanzeige_1.html)). Der Abgriff erfolgt nicht direkt sondern mit eigener Entkopplungsdiode an der Basis vom Transistor.
+Die gesamte Schaltung erhält noch die bereits verwendete Verstärkerschaltstufe zur Anschaltung der Kontrollampe La1 (siehe [hier](Kontrollanzeige_1)). Der Abgriff erfolgt nicht direkt sondern mit eigener Entkopplungsdiode an der Basis vom Transistor.
 
 [[images/Oeldruckkontrollanzeige.png]]
 >Abb. 3 - Gesamtschaltung Öldruckkontrollanzeige
