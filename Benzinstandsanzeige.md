@@ -22,7 +22,7 @@ Wie bereits weiter oben beschrieben verhält sich der Benzinstandsgeber der Duca
 
 [[images/Benzinstandsanzeige_2.png]]
 
-Die Benzinstandsanzeige wird mit Hilfe eines zweistufig invertierenden Schaltverstärker realisiert. Das Eingangssignal wird mittels eines [Spannungsteilers](https://de.wikipedia.org/wiki/Spannungsteiler) bestehend aus NTC und Widerstand R4 an den Diodeneingang der invertierenden Schaltstufe ([DTL-Logik](http://de.wikipedia.org/wiki/Diode-Transistor-Logik)) angelegt. D2 dient dem Schutz bei negativen Spannungen und Z1 dem anheben des High-Pegels. Der Widerstandswert R4 errechnet sich aus den gemessenen Wert bei leerem Tank (siehe oben):
+Die Benzinstandsanzeige wird mit Hilfe eines zweistufig invertierenden Schaltverstärker realisiert. Das Eingangssignal wird mittels eines [Spannungsteilers](https://de.wikipedia.org/wiki/Spannungsteiler) bestehend aus NTC und Widerstand R4 an den (Dioden-)Eingang der invertierenden Schaltstufe ([LSL-Inverter](http://de.wikipedia.org/wiki/Langsame_störsichere_Logik)) angelegt. D2 dient dem Schutz bei negativen Spannungen und Z1 dem anheben des High-Pegels. Der Widerstandswert R4 errechnet sich aus den gemessenen Wert bei leerem Tank (siehe oben):
 
     R4 = U(R4) / I(R4)
        = 10,4V / 0,078A

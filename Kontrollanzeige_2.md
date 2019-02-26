@@ -34,7 +34,7 @@ Die Flankensteilheit der positiven Flanke kann verbessert werden, indem man den 
     R4 = R4a||R4b = 10k
     R4a = R4b = 20k
 
-Der Öldrucksensor schaltet gegen Masse bei Öldruckverlust. Die Anschaltung und Aktivierung des Multivibrators erfolgt mittels geeigneter Transisor-Logik. Der PNP-Transistoren T3 dient zusammen mit Widerstand R5 als invertierende Schaltstufe, um den Multivibrator _freizugeben_. D4 dient zum Schutz vor Überspannung und D5 schützt den Transsitor T3 vor negativen Spannungen. Da die Basis vom Transistor T3 im Ruhezustand unbeschaltet ist, kommt R6 zum Einsatz.
+Der Öldrucksensor schaltet gegen Masse bei Öldruckverlust. Die Anschaltung und Aktivierung des Multivibrators erfolgt mittels geeigneter Transisor-Logik. Der NPN-Transistor T3 dient zusammen mit den Widerständen R5 und R6 sowie der Diode D4 und der Z-Diode Z1 als invertierende Schaltstufe ([LSL-Inverter](http://de.wikipedia.org/wiki/Langsame_störsichere_Logik)), um den Multivibrator _freizugeben_. D5 dient zum Schutz von Transistor T3 vor negativen Spannungen, da die Basis vom Transistor T3 im Ruhezustand unbeschaltet ist.
 
 [[images/Astabile_Kippstufe_2.png]]
 >Abb. 2 - Astabile Kippstufe
