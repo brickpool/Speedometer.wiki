@@ -2,21 +2,22 @@
 
 Die diskret aufgebaute Lade- und Öldruckkontrollanzeige kann auch mit einem einzelnen NE555 und einem Dutzend passiver Komponenten realsiert werden. Aufgabe der Diskreten Schaltung ist es, die Generatorspannung zu überwachen und bei Unterspannung die Ladekontrolllampe mit 12V zu versorgen. Zusätzlich wird bei schalten des Öldruckschalter gegen Masse die Kontrolllampe ebenfalls zur Anzeige gebracht. 
 
-## Schaltung Ladekontrollanzeige
-Der allgegenwärtige _Timer_-Baustein [NE555](http://de.wikipedia.org/wiki/NE555) ist ein sehr vielseitiger Chip. Es enthält zwei [Spannungsvergleicher](http://de.wikipedia.org/wiki/Komparator_(Analogtechnik)), die gegen eine interne oder über Pin 5 zugeführte Referenz vergleichen, ein [RS-FlipFlop](http://de.wikipedia.org/wiki/Flipflop#RS-Flipflop) und ein [Totem-Pole-Ausgang](http://de.wikipedia.org/wiki/Totem-Pole-Ausgang), der je nach IC-Ausführung bis zu 200 mA liefern bzw. aufnehmen kann. Alle diese Teile werden für die Realisierung einer Ladekontrollanzeige mittels NE555 (bzw. Äquivalent) verwendet.
-
-Mit einer geeigneten [Referenzspannung](https://de.wikipedia.org/wiki/Referenzspannungsquelle) und geeignetem  [Spannungsteiler](http://de.wikipedia.org/wiki/Spannungsteiler), kann die Funktion der Ladekontrollanzeige inkl. [Hysterese](http://de.wikipedia.org/wiki/Schmitt-Trigger) erfüllt werden. Folgend die Schematische Darstellung des Timers:
+## Auswahl des integrierten Schaltkreises
+Der allgegenwärtige _Timer_-Baustein [NE555](http://de.wikipedia.org/wiki/NE555) ist ein sehr vielseitiger Chip. Es enthält zwei [Spannungsvergleicher](http://de.wikipedia.org/wiki/Komparator_(Analogtechnik)), die gegen eine interne oder über Pin 5 zugeführte Referenz vergleichen, ein [RS-FlipFlop](http://de.wikipedia.org/wiki/Flipflop#RS-Flipflop) und ein [Totem-Pole-Ausgang](http://de.wikipedia.org/wiki/Totem-Pole-Ausgang), der je nach IC-Ausführung bis zu 200 mA liefern bzw. aufnehmen kann. Alle diese Teile werden für die Realisierung einer Lade- und Ölkontrollanzeige verwendet. Folgend die Schematische Darstellung:
 
 [[images/Kontrollanzeige_mit_555_1.png]]
->Abb. 1 - Timer 555
+>Abb. 1 - Timer NE555
+
+Zur Anwendung kommt die CMOS-Variante TLC555I (Datenblatt: [tlc555.pdf](http://www.ti.com/lit/ds/symlink/tlc555.pdf). An den Betriebsspannungsanschlüssen darf eine Spannung für Vcc (= Betriebsspannung) bis +18V (empfohlen 2 bis 15V, vergleiche 7.1 und 7.2) und an den Eingängen _Threshold_, _Trigger_, _Control Voltage_ und _Reset_ eine maximale Spannung gleich der Betriebsspannung angelegt werden. Der TLC555 mit I-Index hat im Gegensatz zum Standard Timer einen erweiterten Temperaturbereich von -40 bis 85°C (siehe 7.2). 
+
+## Anwendung als Ladekontrollanzeige
+Mit einer geeigneten [Referenzspannung](https://de.wikipedia.org/wiki/Referenzspannungsquelle) und geeignetem  [Spannungsteiler](http://de.wikipedia.org/wiki/Spannungsteiler), kann die Funktion der Ladekontrollanzeige inkl. [Hysterese](http://de.wikipedia.org/wiki/Schmitt-Trigger) erfüllt werden.
 
 Grundsätzlich funktionieren die drei für die Ladekontrollanzeige verwendeten Eingänge _Trigger_, _Threshold_ und _Control Voltage_ vom NE555 wie folgt:
 - Wenn die Spannung am _Trigger_-Pin 2 weniger als die Hälfte der Referenzspannung vom _Control Voltage_-Pin 5 des IC's beträgt, wird das interne RS-FlipFlop gesetzt und der Ausgang _Output_-Pin 3 geht auf _High_ (Spannung erreicht fast Vcc: Kontolllampe leuchtet).
 - Wenn die Spannung am _Threshold_-Pin 6 mehr als die Referenzspannung vom _Control Voltage_-Pin 5 beträgt, wird das interne RS-FlipFlop zurückgesetzt und der Ausgang Pin 3 geht in den _Low_-Zustand (Spannung erreicht fast 0V: Kontolllampe erlischt).
 
-Der Pin _Control Voltage_ benötigt eine stabile Spannung, um die korrekten Umschaltpunkte für die zwei internen Komparatoren, welche zusätzlich mit den Pins _Trigger_ und _Threshold_ verbunden sind, zu erhalten. Eine mit Vorwiderstand angeschlossene Zenerdiode an Pin _Control Voltage_ könnte eine genügend genaue Spannungsreferenz liefern. Die integrierten Widerstände vom Timer mit einer Pin _Control Voltage_ angeschlossenen Z-Diode bieten eine ausreichend genaue Referenzspannung. Die Referenzspannung am Pin _Control Voltage_ hat im unbeschalteten Zustand 2/3 von Vcc. Mit Vz = 6,2V beträgt die obere Schaltschwelle Vo = 6,2 und die untere Schaltschwelle Vu = 3,1V.
-
-Der Einsatz des Kondensator C5 schafft Abhilfe gegen Störungen beim Wechsel vom Zustand _High_ in den Zustand _Low_. Aufgabe der PNP-Schaltstufe war es, die Versorgungsspannung zu schalten. Am Ausgang _Discharge_ des _Timer_-Bausteins wird eine NPN-Transistor als Gegentaktendstufe angeschlossen, um den Kontrollanzeige zum Leuchten zu bringen. Das Datenblatt verrät, dass der bis zu 150mA in _Discharge_ fließen dürfen. 
+Die Referenzspannung am Pin _Control Voltage_ hat im unbeschalteten Zustand 2/3 von Vcc. Der Pin _Control Voltage_ benötigt also nur eine stabile Spannung, um die korrekten Umschaltpunkte für die zwei internen Komparatoren, welche zusätzlich mit den Pins _Trigger_ und _Threshold_ verbunden sind, zu erhalten. Eine mit Vorwiderstand angeschlossene Zenerdiode an Pin _Control Voltage_ liefert eine genügend genaue Spannungsreferenz. Mit Vz = 6,2V beträgt die obere Schaltschwelle Vo = 6,2 und die untere Schaltschwelle Vu = 3,1V. Der Einsatz des Kondensator an Pin _Control Voltage_ schafft tzsätzlich Abhilfe gegen Störungen, speziell beim Wechsel vom Zustand _High_ in den Zustand _Low_.
 
 Ein am Gleichrichter Klemme 61 bzw. D+ angeschlossener Spannungsteiler bestehend aus R2 und R3 wird so ausgelegt und an Pin _Trigger_ angeschlossen, dass die Spannung an _Trigger_ gleich die Hälfte von der Referenzspannung von _Control Voltage_ ist. Dies ist der gewünschte Unterspannungsschaltpunkt. Wenn die Spannung an Klemme 61 unter diesen Sollwert sinkt, geht die Spannung am Ausgang _Output_ auf [High](http://de.wikipedia.org/wiki/Logikpegel).
 
@@ -47,16 +48,15 @@ Für den Widerstand R1 wird ein Wert von 20k (R1a + R1b = 10k + 10k) genommen. D
     V(high) = 6,2V / 2 * (20k + 8,2k + 10k) / 10k
     V(high) = 13,0V
 
+Die am Eingang befindlichen Dioden D1 und D2 dienen als Schutz des Timers vor Über- und Unterspannung. Um den Strom durch die Dioden zu begrenzen wurde diese nicht direkt am Eingang der Eingangsstufe plaziert. 
+
 ## Erweiterung Öldruckkontrollanzeige
-Die Kontrollanzeige _La1_ soll (wie bei der Diskret aufgebauten Schaltung auch) bei Verlust des Öldrucks ebenfalls zur Anzeige kommen. Die Anschaltung des Sensors (Schalten der Masse bei Öldruckverlust) erfolgt einfach an dem _Trigger_ Eingang vom _Timer_-Baustein, denn beim NE555 reagiert _Trigger_ bevorzugt zu _Threshold_.
+Die Kontrollanzeige _La1_ soll (wie bei der Diskret aufgebauten Schaltung auch) bei Verlust des Öldrucks ebenfalls zur Anzeige kommen. Die Anschaltung des Sensors (Schalten der Masse bei Öldruckverlust) erfolgt einfach an dem _Threshold_ Eingang vom _Timer_-Baustein.
 
-## Gesamtschaltung Lade-/Öldruckkontrollanzeige
-Zur Anwendung kommt der Timer-Baustein SA555 (Datenblatt: [sa555.pdf](http://www.ti.com/lit/ds/symlink/ne555.pdf)), welcher im Gegensatz zum NE555 für einen Temperaturbereich von -40 bis 85°C vorgesehen ist. An den Betriebsspannungsanschlüssen darf eine Spannung für Vcc (= Betriebsspannung) bis +18V (empfohlen 4,5 bis 16V) und an den Eingängen _Threshold_, _Trigger_, _Control Voltage_ und _Reset_ eine maximale Spannung gleich der Betriebsspannung angelegt werden. 
+## Ausgangsstufe der Lade-/Öldruckkontrollanzeige
+Da mir Versorgungsspannung von 12V geschaltet werden soll, erfolgt der Abgriff für die Kontrollanzeige nicht am Ausgang _Output_ sondern am [Open Collector Ausgang](http://de.wikipedia.org/wiki/Open-Collector-Ausgang) _Discharge_ des _Timer_-Bausteins. Das Datenblatt verrät, dass bei der CMOS-Variante TLC555, ein Strom von bis zu maximal 150mA in _Discharge_ fließen darf (siehe 7.1).
 
-Die gesamte Schaltung für die Kontrollanzeige erhält noch eine (bereits bekannte) _Schutzschaltung_ zur Anschaltung der Lampe La1 (siehe [hier](kontrollanzeige_1.html)). Der Abgriff erfolgt wie weiter oben beschrieben nicht am Ausgang _Output_ sondern mittels eines NPN-Transistors am [Open Collector Ausgang](http://de.wikipedia.org/wiki/Open-Collector-Ausgang) _Dicharge_:
-
-[[images/Schalten_der_Versorgungsspannung_3.png]]
->Abb. 5 - Schalten der Versorgungsspannung
+Um den Kontrollanzeige sicher zum Leuchten zu bringen, wird eine Gegentaktendstufe, bestehend aus NPN-Transistor und Diode, eingesetzt. Die gesamte Schaltung für die Kontrollanzeige erhält noch eine _Schutzschaltung_ bestehend aus Z-Diode (Vz = 3,3V) und Emitter-Widerstand (100 Ohm), um die Ausgangstufe gegen Kurzschluss abszusichern.
 
 ## Quellen und weiterführende Literatur
 
