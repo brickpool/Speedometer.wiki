@@ -7,5 +7,8 @@
 * Zündsignalwandler
   * [Zündsignalwandler Teil 1](Zuendsignalwandler_1)
   * [Zündsignalwandler Teil 2](Zuendsignalwandler_2)
-  * [Zündsignalwandler mit CMOS](Zuendsignalwandler_2)
-* [KFZ-Versorgungsspannung](Versorgungsspannung)
+  * [Zündsignalwandler mit CMOS](Zuendsignalwandler_3)
+* KFZ-Versorgungsspannung
+  * [Eingangsschutz](Versorgungsspannung)
+  * [Spannungsregelung mit Z-Diode](Versorgungsspannung_1)
+  * [Spannungsregler](Versorgungsspannung_2)
