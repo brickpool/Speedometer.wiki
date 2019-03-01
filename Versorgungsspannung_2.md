@@ -2,7 +2,7 @@
 
 Für einfachste Anwendungen mit wenig Strombedarf reicht im KFZ eine (gegen zerstörerische Spannungen abgeblockte) Spannungsregelung mittels Z-Dioden:
 
-[[images/Versorgungsspannung_1.png]]
+[[images/Versorgungsspannung.png]]
 >Abb. 1 - Spannungsreglung mit Z-Diode
 
 Die Schaltung gibt hat an Pin 9 eine nicht stabilisierte Spannung von ca. 12V aus und an Pin 7.1 eine bei wechselnder Eingsspannung bzw.wechselden  Laststrombedingungen stabile Spannung von ca. 5V ab. Der maximal benötigte Ausgangsstrom an Pin 7.1 kann bis zu 35mA betragen. Eine Stabilisierung mittels Vorwiderstand und Z-Diode (Datenblatt: [BZX85.pdf](http://www.vishay.com/docs/85607/bzx85.pdf)) ist einfach, aber nur bedingt effizient.
