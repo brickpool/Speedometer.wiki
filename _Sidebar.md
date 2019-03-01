@@ -10,5 +10,5 @@
   * [Zündsignalwandler mit CMOS](Zuendsignalwandler_3)
 * KFZ-Versorgungsspannung
   * [Eingangsschutz](Versorgungsspannung)
-  * [Spannungsregelung mit Z-Diode](Versorgungsspannung_1)
-  * [Spannungsregler](Versorgungsspannung_2)
+  * [Spannungsregelung mit Z-Diode](Versorgungsspannung_2)
+  * [Spannungsregler](Versorgungsspannung_3)
