@@ -3,14 +3,60 @@
 Bei eBay werden diverse **Universal LCD Motorrad Tachometer** mit Drehzahlmesser und Kilometerzähler angeboten.
 
 [[images/1f288ea0-4b53-48eb-83f8-2e735e214100.jpg]]
-> Abb. 1 - 12000RMP LCD Digital Speedometer Odometer Motorcycle 1-4 Cylinders
+>Abb. 1 - 12000RMP LCD Digital Speedometer Odometer Motorcycle 1-4 Cylinders
 
-Dass die Tachometer häufiger nicht direkt funktionieren bzw. man sich die wichtigen Infos selber besorgen muss, ist leider bei den China Sachen häufiger der Fall. Den Kommentaren nach, haben Einige den Tachometer zum Laufen bekommen.
+Dass die Tachometer häufiger nicht direkt funktionieren bzw. man sich die wichtigen Infos selber besorgen muss, ist leider bei den China Sachen häufiger der Fall. Den Kommentaren nach, haben aber Einige den Tachometer zum Laufen bekommen.
 
 ## Instrumentenseite
+Es existieren (mindestens zwei) unterschiedliche Versionen. Diese haben am 20pol Stecker eine nicht kompatible Steckerbelegung. Die _jüngere_ Variante mit der Bezeichnung HB-JG-B und 31.1.2018 besitzt im Detail eine geringe Spannung für den Wegstreckensensor und die Benzinstandsanzeige reagiert wesentlich schneller auf Änderungen. Der Konstantstrom der zur Messung des Widerstandswertes für die Benzinstandsanzeige genutzt wird ist zudem geringer.
+
 ### 20pol Buchse Molex 5557
 [[images/20pol_Molex_5557.png]]
 > Abb. 2 - 20pol Buchse Molex 5557
+
+Belegung der _alten_ Variante:
+1. Benzinstandsanzeige
+2. Masse Anschluss (-) für Wegstreckensensor
+3. Masse (-), Kl 31
+4. Ganganzeige 1. Gang, gegen Masse zu schalten
+5. Ganganzeige 2. Gang, gegen Masse zu schalten
+6. Ganganzeige 3. Gang, gegen Masse zu schalten
+7. Ganganzeige 4. Gang, gegen Masse zu schalten
+8. Ganganzeige 5. Gang, gegen Masse zu schalten
+9. Ganganzeige 6. Gang, gegen Masse zu schalten
+10. Positiver Anschluss (+) für Wegstreckensensor
+11. Impulsgeber (Hallsensor) für Wegstrecke
+12. ./.
+13. Dauerplus (+) von Batterie, Kl.30
+14. Lichtkontrollanzeige, (+) geschaltet
+15. Blinker links, (+) geschaltet
+16. Leerlaufkontrollanzeige (Neutral), gegen Masse zu schalten
+17. Fernlichtkontrolle, (+) geschaltet
+18. Blinker rechts, (+) geschaltet
+19. Plus (+) geschaltet vom Zündschloss, Kl.15
+20. Drehzahlmesser
+
+Belegung der _neuen_ Variante:
+1. Tankanzeige
+2. Positiver Anschluss (+) für Wegstreckensensor
+3. Masse Anschluss (-) für Wegstreckensensor
+4. ./.
+5. Blinker links, (+) geschaltet
+6. Lichtkontrollanzeige, (+) geschaltet
+7. Leerlaufkontrollanzeige (Neutral), gegen Masse zu schalten
+8. Fernlichtkontrolle, (+) geschaltet
+9. Blinker rechts, (+) geschaltet
+10. Dauerplus (+) von Batterie, Kl.30
+11. Ganganzeige 1. Gang, gegen Masse zu schalten
+12. Ganganzeige 2. Gang, gegen Masse zu schalten
+13. Ganganzeige 3. Gang, gegen Masse zu schalten
+14. Ganganzeige 4. Gang, gegen Masse zu schalten
+15. Ganganzeige 5. Gang, gegen Masse zu schalten
+16. Ganganzeige 6. Gang, gegen Masse zu schalten
+17. Impulsgeber (Hallsensor) für Wegstrecke
+18. Drehzahlmesser
+19. Masse (-), Kl 31
+20. Plus (+) geschaltet vom Zündschloss, Kl.15
 
 ## Belegungsplan Kabelbaumseite
 ### 9pin Buchse DJ7091A-2.8-21
